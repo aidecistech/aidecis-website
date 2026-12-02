@@ -231,6 +231,36 @@ Object.assign(window.AIDECIS_TRANSLATIONS.nl || (window.AIDECIS_TRANSLATIONS.nl 
   "Published evidence on the costs around consequential supply-chain decisions: downtime, disruption, freight rates, invoice processing and purchasing exposure.": "Gepubliceerd bewijs over kosten rond belangrijke supplychainbeslissingen: stilstand, verstoringen, vrachttarieven, factuurverwerking en inkooprisico."
 });
 
+// Lean site rebuild (02 Dec 2026): new page titles and descriptions.
+Object.assign(window.AIDECIS_TRANSLATIONS.es || (window.AIDECIS_TRANSLATIONS.es = {}), {
+  "Aidecis | Supply-chain decision intelligence": "Aidecis | Inteligencia decisional para la cadena de suministro",
+  "Aidecis is the decision intelligence layer for supply chain. Every consequential decision — by people, algorithms or AI agents — governed end to end.": "Aidecis es la capa de inteligencia decisional para la cadena de suministro. Cada decisión relevante — de personas, algoritmos o agentes de IA — gobernada de principio a fin.",
+  "Product | Aidecis": "Producto | Aidecis",
+  "How Aidecis works: AI agents, the control kernel, S-CLAIM, Knowledge Intelligence and where the layer sits in your existing stack.": "Cómo funciona Aidecis: agentes de IA, el núcleo de control, S-CLAIM, Knowledge Intelligence y dónde encaja la capa en sus sistemas existentes.",
+  "Use cases | Aidecis": "Casos de uso | Aidecis",
+  "Supply-chain use cases for Aidecis: 72 consequential decisions in twelve families, from procurement and quality exceptions to production rescheduling.": "Casos de uso de Aidecis en la cadena de suministro: 72 decisiones clave en doce familias, desde excepciones de compras y calidad hasta reprogramación de producción.",
+  "Trust | Aidecis": "Confianza | Aidecis",
+  "How Aidecis handles security, data residency, vendor trust and common buyer questions. EU-owned infrastructure, audit trail and the vendor-trust pack.": "Cómo gestiona Aidecis la seguridad, la residencia de datos, la confianza del proveedor y las preguntas habituales. Infraestructura en la UE, registro de auditoría y el paquete de confianza.",
+  "Company | Aidecis": "Empresa | Aidecis",
+  "Aidecis is an Angeleus SLU company in Andorra, built for European supply-chain operations. Meet the founding team and learn how we work with clients.": "Aidecis es una empresa de Angeleus SLU en Andorra, creada para operaciones europeas de la cadena de suministro. Conozca al equipo fundador y cómo trabajamos con los clientes.",
+  "Knowledge Intelligence: governing what your AI is allowed to know | Aidecis": "Knowledge Intelligence: qué información puede usar su IA | Aidecis",
+  "Knowledge Intelligence: Aidecis governs what information your AI is allowed to know. Creation authority, certified training pipelines and an observation layer.": "Knowledge Intelligence: Aidecis gobierna qué información puede usar su IA. Autoridad de creación, flujos de entrenamiento certificados y una capa de observación."
+});
+Object.assign(window.AIDECIS_TRANSLATIONS.nl || (window.AIDECIS_TRANSLATIONS.nl = {}), {
+  "Aidecis | Supply-chain decision intelligence": "Aidecis | Decision intelligence voor supply chain",
+  "Aidecis is the decision intelligence layer for supply chain. Every consequential decision — by people, algorithms or AI agents — governed end to end.": "Aidecis is de decision-intelligencelaag voor de supply chain. Elke ingrijpende beslissing — door mensen, algoritmen of AI-agents — van begin tot eind bestuurd.",
+  "Product | Aidecis": "Product | Aidecis",
+  "How Aidecis works: AI agents, the control kernel, S-CLAIM, Knowledge Intelligence and where the layer sits in your existing stack.": "Hoe Aidecis werkt: AI-agents, de controlkern, S-CLAIM, Knowledge Intelligence en waar de laag past in uw bestaande systemen.",
+  "Use cases | Aidecis": "Use cases | Aidecis",
+  "Supply-chain use cases for Aidecis: 72 consequential decisions in twelve families, from procurement and quality exceptions to production rescheduling.": "Use cases van Aidecis voor de supply chain: 72 ingrijpende beslissingen in twaalf families, van inkoop- en kwaliteitsafwijkingen tot herprogrammering van productie.",
+  "Trust | Aidecis": "Vertrouwen | Aidecis",
+  "How Aidecis handles security, data residency, vendor trust and common buyer questions. EU-owned infrastructure, audit trail and the vendor-trust pack.": "Hoe Aidecis omgaat met beveiliging, dataresidentie, leveranciersvertrouwen en veelgestelde vragen van kopers. EU-infrastructuur, auditspoor en het vertrouwenspakket.",
+  "Company | Aidecis": "Bedrijf | Aidecis",
+  "Aidecis is an Angeleus SLU company in Andorra, built for European supply-chain operations. Meet the founding team and learn how we work with clients.": "Aidecis is een bedrijf van Angeleus SLU in Andorra, gebouwd voor Europese supply-chainactiviteiten. Maak kennis met het founding team en hoe we met klanten werken.",
+  "Knowledge Intelligence: governing what your AI is allowed to know | Aidecis": "Knowledge Intelligence: wat uw AI mag weten | Aidecis",
+  "Knowledge Intelligence: Aidecis governs what information your AI is allowed to know. Creation authority, certified training pipelines and an observation layer.": "Knowledge Intelligence: Aidecis bepaalt welke informatie uw AI mag gebruiken. Aanmaakbevoegdheid, gecertificeerde trainingspijplijnen en een observatielaag."
+});
+
 // Updated team and buyer-question metadata (27 Nov 2026).
 Object.assign(window.AIDECIS_TRANSLATIONS.es || (window.AIDECIS_TRANSLATIONS.es = {}), {
   "The people behind Aidecis | Aidecis": "Las personas detrás de Aidecis | Aidecis",
