@@ -1,5 +1,5 @@
 .accountability-hero { padding: 104px 28px 91px; color: white; background: var(--navy); }
-.accountability-hero-inner { max-width: 940px; margin: 0 auto; }
+.accountability-hero-inner { max-width: 1060px; margin: 0 auto; }
 .accountability-hero .eyebrow { color: #e8bc7d; }
 .accountability-hero h1 { max-width: 920px; margin-bottom: 30px; font-size: clamp(43px, 6.1vw, 76px); line-height: 1.02; }
 .accountability-hero h1 em { color: #e8bc7d; }
