@@ -182,3 +182,55 @@ body > footer > span { text-align:left; }
   background: linear-gradient(145deg, rgba(255,255,255,.92), rgba(238,241,237,.72));
   box-shadow: 0 7px 18px rgba(23,63,87,.07);
 }
+
+/* ── Dark mode ─────────────────────────────────────────────────────────────
+   Swap navy ink for gold and replace white circle backgrounds with a subtle
+   gold-tinted surface so icons stay visible on dark cards.                 */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .aidecis-icon-mark {
+    --aidecis-icon-ink: #d7a35b;
+    --aidecis-icon-accent: #e8c37a;
+  }
+  :root:not([data-theme="light"]) .lifecycle-grid > li > .aidecis-icon-mark,
+  :root:not([data-theme="light"]) .decision-modes-grid > article > .aidecis-icon-mark,
+  :root:not([data-theme="light"]) .crisis-card > .crisis-number.aidecis-icon-mark {
+    background: rgba(215,163,91,.13);
+    box-shadow: 0 7px 18px rgba(0,0,0,.22);
+    color: #d7a35b !important;
+  }
+  :root:not([data-theme="light"]) .use-case .case-no.aidecis-icon-mark,
+  :root:not([data-theme="light"]) .europe-points > div > span.aidecis-icon-mark,
+  :root:not([data-theme="light"]) .industry-row > .industry-no.aidecis-icon-mark {
+    background: rgba(215,163,91,.1);
+    color: #d7a35b !important;
+  }
+  :root:not([data-theme="light"]) .result > .label.aidecis-icon-mark .aidecis-icon-svg {
+    background: rgba(215,163,91,.1);
+  }
+  :root:not([data-theme="light"]) .industry-teaser > a > span:first-child.aidecis-icon-mark {
+    color: #d7a35b !important;
+  }
+}
+:root[data-theme="dark"] .aidecis-icon-mark {
+  --aidecis-icon-ink: #d7a35b;
+  --aidecis-icon-accent: #e8c37a;
+}
+:root[data-theme="dark"] .lifecycle-grid > li > .aidecis-icon-mark,
+:root[data-theme="dark"] .decision-modes-grid > article > .aidecis-icon-mark,
+:root[data-theme="dark"] .crisis-card > .crisis-number.aidecis-icon-mark {
+  background: rgba(215,163,91,.13);
+  box-shadow: 0 7px 18px rgba(0,0,0,.22);
+  color: #d7a35b !important;
+}
+:root[data-theme="dark"] .use-case .case-no.aidecis-icon-mark,
+:root[data-theme="dark"] .europe-points > div > span.aidecis-icon-mark,
+:root[data-theme="dark"] .industry-row > .industry-no.aidecis-icon-mark {
+  background: rgba(215,163,91,.1);
+  color: #d7a35b !important;
+}
+:root[data-theme="dark"] .result > .label.aidecis-icon-mark .aidecis-icon-svg {
+  background: rgba(215,163,91,.1);
+}
+:root[data-theme="dark"] .industry-teaser > a > span:first-child.aidecis-icon-mark {
+  color: #d7a35b !important;
+}

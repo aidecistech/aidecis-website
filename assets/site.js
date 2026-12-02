@@ -265,3 +265,18 @@ document.querySelectorAll('a[href^="#"]').forEach((link) => {
     status.classList.add('contact-form-error');
   }
 })();
+
+(() => {
+  const nav = document.getElementById('primary-nav');
+  if (!nav) return;
+  const page = location.pathname.replace(/\/$/, '') || '/';
+  nav.querySelectorAll('a').forEach(a => {
+    try {
+      const href = new URL(a.href).pathname.replace(/\/$/, '') || '/';
+      if (href === page) a.setAttribute('aria-current', 'page');
+    } catch (_) {}
+  });
+  const style = document.createElement('style');
+  style.textContent = '#primary-nav a[aria-current="page"]{color:var(--gold,#d7a35b);font-weight:600;}';
+  document.head.appendChild(style);
+})();
