@@ -48,6 +48,30 @@
 .modes-gate .modes-status { color: #5e7682; font-size: 14px; }
 .modes-gate li { padding: 6px 12px; border: 1px solid var(--line, #d8e1e5); border-radius: 999px; color: var(--navy, #173f57); font-size: 14px; }
 .decision-modes-head > p.modes-maturity { margin-top: 22px; font-size: 16px; }
+/* Autonomy stages list */
+.autonomy-stages-list { margin: 14px 0 0; padding: 0; list-style: none; counter-reset: stage; }
+.autonomy-stages-list li { counter-increment: stage; display: flex; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--line, #d8e1e5); font-size: 15px; color: #45545d; }
+.autonomy-stages-list li:last-child { border-bottom: none; }
+.autonomy-stages-list li b { color: var(--navy, #173f57); flex-shrink: 0; }
+/* Lifecycle step agent roles */
+.agent-role-label { display: inline-block; margin: 4px 0 6px; padding: 2px 8px; background: var(--gold, #d7a35b); color: #fff; font: 700 11px/1.5 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; border-radius: 3px; }
+/* S-CLAIM columns */
+.sclaim-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0 0; }
+.sclaim-col-head { margin: 0 0 10px; color: var(--navy, #173f57); font: 700 14px/1.4 system-ui, sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+.sclaim-col ul { margin: 0; padding: 0 0 0 16px; color: #45545d; font-size: 15px; line-height: 1.6; }
+.sclaim-col ul li { margin-bottom: 6px; }
+.sclaim-col-never .sclaim-col-head { color: #94641f; }
+@media (max-width: 700px) { .sclaim-columns { grid-template-columns: 1fr; } }
+/* Agent Workbench section */
+.agent-workbench-section { max-width: 1440px; margin: 0 auto; padding: 72px 48px; }
+.agent-workbench-section .section-intro { max-width: 760px; margin-bottom: 40px; }
+.workbench-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.workbench-item { padding: 20px; border-top: 2px solid var(--gold, #d7a35b); background: #fff; }
+.workbench-item h3 { margin: 0 0 8px; color: var(--navy, #173f57); font-size: 17px; }
+.workbench-item p { margin: 0; color: #5a6870; font-size: 14px; line-height: 1.5; }
+[data-theme="dark"] .workbench-item { background: rgba(255,255,255,.04); }
+@media (max-width: 1100px) { .workbench-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .agent-workbench-section { padding: 48px 20px; } .workbench-grid { grid-template-columns: 1fr; } }
 </style>
 <!-- seo:start -->
 <link rel="canonical" href="https://www.aidecis.com/">
@@ -97,7 +121,7 @@
     <a class="brand" href="index.html#top" aria-label="Aidecis home">
       <img src="assets/aidecis-logo.png" alt="Aidecis" class="logo-light"><img src="assets/aidecis-logo-reverse.png" alt="Aidecis" class="logo-dark">
     </a>
-    <nav id="primary-nav" aria-label="Primary navigation"><a href="use-cases.html">Use cases</a><a href="decision-costs.html">Decision costs</a><details class="industry-dropdown"><summary>Industries</summary><div class="industry-dropdown-panel"><a href="industry-automotive.html">Automotive</a><a href="industry-pharma-biotech.html">Pharma and biotech</a><a href="industry-food-beverage.html">Food and beverage</a><a href="industry-contract-logistics.html">Contract logistics</a><a href="industry-aerospace-defense.html">Aerospace and defense</a><a href="industry-semiconductors-electronics.html">Semiconductors and electronics</a><a href="industry-medical-devices.html">Medical devices</a><a href="industry-chemicals.html">Chemicals and specialty chemicals</a><a href="industry-refining-energy.html">Refining and energy</a><a href="industry-machinery.html">Machinery and industrial equipment</a><a href="industry-fashion-retail.html">Fashion, textiles and retail</a></div></details><a href="index.html#how-it-works">How it works</a><a href="decision-intelligence-layer.html">Decision intelligence layer</a><a href="executive-app.html">Executive app</a><a href="assessment.html">How to start</a><a href="team.html">Team</a><a href="news.html">News</a></nav>
+    <nav id="primary-nav" aria-label="Primary navigation"><a href="use-cases.html">Use cases</a><details class="industry-dropdown"><summary>How to use Aidecis</summary><div class="industry-dropdown-panel"><a href="benefits.html">Benefits</a><a href="decision-intelligence-layer.html">Decision intelligence layer</a><a href="knowledge-intelligence.html">Knowledge Intelligence</a><a href="assessment.html">How to start</a><a href="index.html#how-it-works">How it works</a></div></details><details class="industry-dropdown"><summary>About us</summary><div class="industry-dropdown-panel"><a href="company.html">Our story</a><a href="team.html">Team</a><a href="industries.html">Industries</a></div></details><a href="news.html">News</a></nav>
     <a class="button button-small header-contact" href="contact.html">Contact</a>
 
     <div class="language-selector" role="group" aria-label="Choose language">
@@ -194,6 +218,17 @@
           </ul>
           <p>When one of them stops holding, the decision moves back down.</p>
         </div>
+        <div class="modes-gate modes-autonomy" id="autonomy-stages">
+          <h3>Five stages, evidence-gated</h3>
+          <p>A decision moves through these stages in sequence, never jumping ahead. Each gate uses the same six release conditions.</p>
+          <ol class="autonomy-stages-list">
+            <li><b>Baseline</b> — Past decisions replayed. No agent output visible to decision owners yet.</li>
+            <li><b>Shadow</b> — Agents run beside people. Output is recorded but not shown to the decision owner.</li>
+            <li><b>Reviewed assistance</b> — Agents write the evidence brief. People decide every case.</li>
+            <li><b>Approval-gated proposals</b> — Agents submit typed proposals. Owner approves or rejects before it runs.</li>
+            <li><b>Bounded execution</b> — The bot decides and acts within the agreed delegation of authority. A kill switch returns all decisions to people immediately.</li>
+          </ol>
+        </div>
         <p class="modes-maturity">How far a decision can move up the scale depends on your maturity in that decision family: basic, digital, advanced or leading. For basic or digital organisations we propose reviewed assistance and bounded pilots, not bot mode.</p>
         <div class="modes-gate modes-chain" id="agent-to-agent">
           <h3>Agent-to-agent chains: one chain at a time, never by default</h3>
@@ -238,7 +273,7 @@
       </div>
     </section>
 
-    <section class="decision-proof" aria-label="S-CLAIM"><div class="decision-proof-heading"><p class="eyebrow">S-CLAIM, the Supply Chain Learning AI Model</p><h2>Every decision type, judged by people who run supply chains.</h2><p>S-CLAIM recognises the decision behind a signal, warns before friction and explains its reasoning. Client policies determine authority. Public examples use material Aidecis authored or is cleared to share; client content is not used to train shared models.</p></div><a class="round-link" href="decision-intelligence-layer.html#s-claim">See how S-CLAIM works <span aria-hidden="true">↗</span></a></section>
+    <section class="decision-proof" aria-label="S-CLAIM"><div class="decision-proof-heading"><p class="eyebrow">S-CLAIM, the Supply Chain Learning AI Model</p><h2>Every decision type, judged by people who run supply chains.</h2><p>S-CLAIM recognises the decision behind a signal, warns before friction and explains who decides and why. It is trained on a decision library and rules Aidecis owns, never on client data.</p><div class="sclaim-columns"><div class="sclaim-col"><p class="sclaim-col-head">What S-CLAIM does</p><ul><li>Recognises the decision type and the key variable in a signal</li><li>Predicts where friction is likely before the decision is taken</li><li>Anticipates the outcome class of each option</li><li>Explains its reasoning in four languages: English, Dutch, Spanish and French</li></ul></div><div class="sclaim-col sclaim-col-never"><p class="sclaim-col-head">What S-CLAIM never does</p><ul><li>Decides, or computes authority — the control kernel handles that in deterministic code, with no AI inside</li><li>Trains on client data by default — the model runs on Aidecis's own decision library</li><li>Changes policy or authority rules — those are set and owned by you</li></ul></div></div></div><a class="round-link" href="decision-intelligence-layer.html#s-claim">See how S-CLAIM is trained <span aria-hidden="true">↗</span></a></section>
     <section class="decision-proof" aria-label="Next to a decision platform"><div class="decision-proof-heading"><p class="eyebrow">Already run a decision platform?</p><h2>Govern what your platform cannot see.</h2><p>Aidecis does not compete for a planning or decision platform's logic. It takes the platform in as one actor in the chain and governs the steps, the authority and the outcome around it.</p></div><a class="round-link" href="platform-adjacent.html">See how Aidecis sits next to it <span aria-hidden="true">↗</span></a></section>
 
     <section class="decision-lifecycle" id="how-it-works">
@@ -248,17 +283,33 @@
         <p>Every consequential decision runs through the same seven steps, whoever or whatever takes each one.</p>
       </div>
       <ol class="lifecycle-grid">
-        <li><span>01</span><h3>Detect</h3><p>Detect a changing situation from a signal in the systems Aidecis is connected to.</p></li>
-        <li><span>02</span><h3>Context</h3><p>Gather the context the decision needs, and say which facts are missing or stale.</p></li>
-        <li><span>03</span><h3>Consequences and authority</h3><p>Identify the commitments affected, the consequences downstream, and who holds the authority to decide.</p></li>
-        <li><span>04</span><h3>Weigh and explain</h3><p>Weigh the options against your objectives and constraints, and explain the recommendation with its evidence.</p></li>
-        <li><span>05</span><h3>Act or route</h3><p>Act within the approved authority or route the decision to its owner. By default, delegation carries the authority with the decision; if it is overdue, it returns to the accountable owner.</p></li>
-        <li><span>06</span><h3>Observe</h3><p>Check every action against the same authority, including those people, bots or other vendors' agents took directly in the systems.</p></li>
-        <li><span>07</span><h3>Record and learn</h3><p>Record what was considered, approved and done, link the outcome, and use that history to tune the policy and the authority behind it.</p></li>
+        <li><span>01</span><h3>Detect</h3><p class="agent-role-label">Signal Monitor</p><p>Detect a changing situation from a signal in the systems Aidecis is connected to.</p></li>
+        <li><span>02</span><h3>Context</h3><p class="agent-role-label">Context Analyst</p><p>Gather the context the decision needs, and say which facts are missing or stale.</p></li>
+        <li><span>03</span><h3>Consequences and authority</h3><p class="agent-role-label">Impact Analyst</p><p>Identify the commitments affected, the consequences downstream, and who holds the authority to decide.</p></li>
+        <li><span>04</span><h3>Weigh and explain</h3><p class="agent-role-label">Decision Proposer</p><p>Weigh the options against your objectives and constraints, and explain the recommendation with its evidence.</p></li>
+        <li><span>05</span><h3>Act or route</h3><p class="agent-role-label">Decision Proposer</p><p>Take the action when it is within delegated authority, or put a decision-ready case before the person who holds it.</p></li>
+        <li><span>06</span><h3>Observe</h3><p class="agent-role-label">Governance Sentinel</p><p>Check every action against the same authority, including those people, bots or other vendors' agents took directly in the systems.</p></li>
+        <li><span>07</span><h3>Record and learn</h3><p class="agent-role-label">Outcome Reviewer</p><p>Record what was considered, approved and done, link the outcome, and use that history to tune the policy and the authority behind it.</p></li>
       </ol>
     </section>
 
-    <section class="decision-proof" aria-label="Executive app"><div class="decision-proof-heading"><p class="eyebrow">Executive app</p><h2>Your authority, wherever your day takes you.</h2><p>Review a decision, see the evidence, and approve, decline or delegate within your organisation’s policy.</p></div><a class="round-link" href="executive-app.html">Explore the executive app <span aria-hidden="true">↗</span></a></section>
+    <section class="agent-workbench-section" id="agent-workbench">
+      <div class="section-intro">
+        <p class="eyebrow">The Agent Workbench</p>
+        <h2>One surface for people, agents and algorithms.</h2>
+        <p>The Workbench is where decision owners, reviewers and operators work. Eight surfaces, all of them showing the same live decision state.</p>
+      </div>
+      <div class="workbench-grid">
+        <div class="workbench-item"><h3>Run Queue</h3><p>All active decision runs, their mode, their current step and their owner — in one live list.</p></div>
+        <div class="workbench-item"><h3>Review Screen</h3><p>The evidence brief, the options and the agent's recommendation in one view. The person approves, rejects or sends it back.</p></div>
+        <div class="workbench-item"><h3>Checkpoints</h3><p>The mandatory review points that must clear before a run advances or a bot acts.</p></div>
+        <div class="workbench-item"><h3>Decision Register</h3><p>Every decision taken, by whom, with what authority, and what it led to. The permanent record.</p></div>
+        <div class="workbench-item"><h3>Policy view</h3><p>The rules and delegation-of-authority that govern each decision type, in readable form.</p></div>
+        <div class="workbench-item"><h3>Decision Chain Map</h3><p>The chain of people, agents and systems that handled a decision, with each step timed and linked.</p></div>
+        <div class="workbench-item"><h3>Automation Readiness</h3><p>Which decision types are ready to move from people to hybrid or bot mode — and the evidence behind each signal.</p></div>
+        <div class="workbench-item"><h3>Workflow Library</h3><p>The decision types in scope, their current mode, and the agents and rules that govern them.</p></div>
+      </div>
+    </section>
 
     <section class="supply-section" id="supply-chain">
       <div class="supply-copy">
@@ -353,16 +404,15 @@
       </div>
     </section>
 
-    <section class="pilot-section pricing-section" id="pilot">
+    <section class="pilot-section" id="pilot">
       <div class="pilot-intro">
         <p class="eyebrow">Decision infrastructure for operations at scale</p>
         <h2>Make critical decisions repeatable across every site.</h2>
         <p>Aidecis turns operational data into decision workflows your teams can evaluate, govern and deploy across sites, regions and warehouses.</p>
         <p>Prove a workflow against evidence. Put it into production with clear controls. Extend it across your network through certified configurations.</p>
-        <p class="pricing-floor"><strong>Subscription and implementation are scoped to your company and operating network.</strong> <span>All decision slices are included. We agree implementation scope and pricing with you before work starts.</span></p>
-        <div class="pricing-actions"><a class="button" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2GZUHegTJNbo0VcacIBEsJk_lzfPDV1ZuB3p6vQmXanArwQWCJSLzIMvceqElmLSjCFWDVEKs8" target="_blank" rel="noopener noreferrer">Scope an evidence sprint</a><a class="button button-outline" href="contact.html">Discuss an enterprise deployment</a></div>
+        <div class="pricing-actions"><a class="button" href="assessment.html">Start with a decision replay assessment</a><a class="button button-outline" href="contact.html">Discuss an enterprise deployment</a></div>
 
-        <div class="pilot-investment"><h3>Start with a decision replay assessment</h3><p>The way in is the decision replay assessment: four weeks, fixed fee, read-only on your own SAP purchasing history. Aidecis replays your decisions against your policy and authority, and shows the funnel from SAP changes to cases, cases per approver per day, gaps in the authority matrix, and software that writes without being registered.</p><p>You leave with a clear view of what a shadow run and governed execution of one decision would take, and what a production rollout requires.</p><p><strong>Decision replay assessment: four weeks, a fixed fee.</strong></p><a class="round-link" href="contact.html">Discuss investment for your network <span aria-hidden="true">↗</span></a></div>
+        <div class="pilot-investment"><h3>Start with a decision replay assessment</h3><p>The way in is the decision replay assessment: four weeks, fixed fee, read-only on your own SAP purchasing history. Aidecis replays your decisions against your policy and authority, and shows the funnel from SAP changes to cases, cases per approver per day, gaps in the authority matrix, and software that writes without being registered.</p><p>You leave with a clear view of what a shadow run and governed execution of one decision would take, and what a production rollout requires.</p><p><strong>Decision replay assessment: four weeks, a fixed fee.</strong></p><a class="round-link" href="assessment.html">See how the assessment works <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="pilot-video" aria-label="Aidecis introduction video">
         <video id="intro-video" autoplay muted loop playsinline preload="metadata" aria-label="Aidecis introduction video">
@@ -376,7 +426,7 @@
         <li><b>One governed foundation</b><p>Keep decision logic, data and workflows in a shared registry, with a clear record of what is configured and approved.</p></li>
         <li><b>Evidence at each stage</b><p>Build evaluation sets, replay decisions and produce certification evidence before a workflow reaches production.</p></li>
         <li><b>Consistent deployment</b><p>Deploy certified workflows across sites and regions while keeping local configurations within defined controls.</p></li>
-        <li><b>More users, wider adoption</b><p>Give operational, technical and partner teams access without making user count the pricing meter.</p></li>
+        <li><b>More users, wider adoption</b><p>Give operational, technical and partner teams access across the whole operation.</p></li>
       </ul>
       <div class="pilot-readiness" id="pilot-readiness">
         <h3>Ready for a pilot</h3>
@@ -389,7 +439,7 @@
           <li><b>Value for both sides</b><p><small>We ask</small> Real cases and, if the pilot succeeds, a reference.</p><p><small>We offer</small> Founding-client terms.</p></li>
         </ul>
         <p>Every pilot is anchored in one decision type and one hard measure in your own terms: response time to a disruption, premium freight spend, stockout hours or price variance.</p>
-        <p>A vendor-trust pack for your procurement, security and risk teams is available on request: security, privacy and AI-governance documentation mapped to ISO/IEC 42001 and to your EU AI Act deployer duties, with our prices and an architecture walkthrough.</p>
+        <p>A vendor-trust pack for your procurement, security and risk teams is available on request: security, privacy and AI-governance documentation mapped to ISO/IEC 42001 and to your EU AI Act deployer duties, with an architecture walkthrough. <a href="security.html">Request it on the security page</a>.</p>
       </div>
       <div class="continuity-block" id="continuity">
         <h3>Continuity package</h3>
@@ -402,9 +452,9 @@
         </ul>
         <p>Option: a dedicated control plane for your organisation.</p>
       </div>
-      <div class="pilot-cta pricing-cta">
+      <div class="pilot-cta">
         <div><b>Start with a decision. Expand with evidence.</b><p>Aidecis works with your team to scope the first workflow, measure it against a baseline, and plan its path into production. As the evidence and operating case grow, you can extend the platform to more workflows and locations.</p></div>
-        <a class="button" href="https://calendar.google.com/calendar/u/0/appointments/schedules/AcZssZ2GZUHegTJNbo0VcacIBEsJk_lzfPDV1ZuB3p6vQmXanArwQWCJSLzIMvceqElmLSjCFWDVEKs8" target="_blank" rel="noopener noreferrer">Plan an evidence sprint</a>
+        <a class="button" href="contact.html">Talk to us about an evidence sprint</a>
       </div>
     </section>
 
@@ -429,7 +479,7 @@
     <img src="assets/aidecis-logo.png" alt="Aidecis" class="logo-light"><img src="assets/aidecis-logo-reverse.png" alt="Aidecis" class="logo-dark">
     <span><span>Intelligence into every decision. Accountability behind every action.</span><span class="footer-throughline" style="display:block;margin-top:6px;color:#5E7682;font-size:13px;letter-spacing:.02em">Authority before autonomy · Evidence follows the action · Learn within governed boundaries</span></span>
     <div class="footer-legal">
-      <a href="use-cases.html">Use cases</a><a href="decision-costs.html">Decision costs</a><a href="assessment.html">How to start</a><a href="finance-audit.html">For finance and audit</a><a href="industries.html">Industries</a><a href="decision-intelligence-software-supply-chain.html">Compare</a><a href="buyer-questions.html">Buyer questions</a><a href="news.html">News</a><a href="company.html">Company</a><a href="team.html">Team</a><a href="decision-intelligence-layer.html#s-claim">S-CLAIM model</a><a href="executive-app.html">Executive app</a><a href="security.html">Security and data</a><a href="contact.html">Contact</a>
+      <a href="use-cases.html">Use cases</a><a href="benefits.html">Benefits</a><a href="assessment.html">How to start</a><a href="knowledge-intelligence.html">Knowledge Intelligence</a><a href="finance-audit.html">For finance and audit</a><a href="industries.html">Industries</a><a href="decision-intelligence-software-supply-chain.html">Compare</a><a href="buyer-questions.html">Buyer questions</a><a href="news.html">News</a><a href="company.html">Company</a><a href="team.html">Team</a><a href="decision-intelligence-layer.html#s-claim">S-CLAIM model</a><a href="security.html">Security and data</a><a href="contact.html">Contact</a>
       <a href="privacy-policy.html">Privacy policy</a>
       <a href="cookie-policy.html">Cookie policy</a>
       <a href="terms.html">Terms of service</a>
