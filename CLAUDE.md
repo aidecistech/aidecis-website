@@ -1,0 +1,5 @@
+- Make website code changes on a branch and open a pull request.
+- Run tests with `python3 -m unittest discover -s tests -v -b`.
+- Suppress a false positive with a rule-specific `# nosemgrep: rule-id` comment that gives a reason.
+- Fix ERROR findings before merging, or document why each is a false positive.
+- Give every sitemap page Spanish and Dutch title and description versions, which `tests/test_seo.py` checks.
