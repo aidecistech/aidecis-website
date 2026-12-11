@@ -2,8 +2,8 @@
   const film = document.getElementById('world-film');
   const source = film?.querySelector('source');
   const worldFilm = film?.closest('.world-film');
-  const filmIndex = worldFilm?.querySelector('.film-index');
-  if (!film || !source || !worldFilm) return;
+  const soundToggle = document.getElementById('film-sound-toggle');
+  if (!film || !source || !worldFilm || !soundToggle) return;
 
   const original = {
     src: source.getAttribute('src'),
@@ -21,11 +21,21 @@
   let christmasActive = false;
   let expiryTimer;
 
-  film.addEventListener('timeupdate', () => {
-    if (christmasActive && filmIndex) {
-      filmIndex.textContent = 'CHRISTMAS TREE DECISION · 2026';
-    }
+  function updateSoundToggle() {
+    const muted = film.muted;
+    soundToggle.textContent = muted ? 'Sound on' : 'Mute sound';
+    soundToggle.setAttribute('aria-label', muted ? 'Turn sound on' : 'Mute sound');
+  }
+
+  soundToggle.addEventListener('click', () => {
+    film.muted = !film.muted;
+    updateSoundToggle();
+    if (!film.muted) film.play().catch(() => {
+      film.muted = true;
+      updateSoundToggle();
+    });
   });
+  film.addEventListener('volumechange', updateSoundToggle);
 
   function updateSeasonalFilm() {
     christmasActive = Date.now() < endsAt;
@@ -33,12 +43,13 @@
     const mediaChanged = source.getAttribute('src') !== media.src;
 
     film.setAttribute('aria-label', media.label);
-    if (filmIndex && christmasActive) filmIndex.textContent = 'CHRISTMAS TREE DECISION · 2026';
+    soundToggle.hidden = !christmasActive;
     worldFilm.style.backgroundImage = reducedMotion.matches && christmasActive
       ? `url("${new URL(christmas.poster, window.location.href).href}")`
       : '';
 
     if (mediaChanged) {
+      if (!christmasActive) film.muted = true;
       source.setAttribute('src', media.src);
       if (media.poster) film.setAttribute('poster', media.poster);
       else film.removeAttribute('poster');
@@ -46,7 +57,7 @@
       if (!reducedMotion.matches) film.play().catch(() => {});
     }
 
-    film.dispatchEvent(new Event('timeupdate'));
+    updateSoundToggle();
     clearTimeout(expiryTimer);
     if (christmasActive) expiryTimer = setTimeout(updateSeasonalFilm, Math.max(0, endsAt - Date.now() + 100));
   }
