@@ -10,6 +10,11 @@
     poster: film.getAttribute('poster'),
     label: 'Supply chain in motion.'
   };
+  const holiday = {
+    src: 'assets/media/aidecis-christmas-tree-decision-2026.mp4',
+    poster: 'assets/media/aidecis-christmas-tree-poster.jpg',
+    label: 'Aidecis Christmas tree decision film, 2026.'
+  };
   const dena = {
     src: 'assets/media/aidecis-dena-2026.mp4',
     poster: 'assets/media/aidecis-dena-poster.jpg',
@@ -41,18 +46,20 @@
 
   function updateSeasonalFilm() {
     const now = Date.now();
+    const holidayActive = now < startsAt;
     denaActive = now >= startsAt && now < endsAt;
-    const media = denaActive ? dena : original;
+    const seasonalActive = holidayActive || denaActive;
+    const media = holidayActive ? holiday : denaActive ? dena : original;
     const mediaChanged = source.getAttribute('src') !== media.src;
 
     film.setAttribute('aria-label', media.label);
-    soundToggle.hidden = !denaActive;
-    worldFilm.style.backgroundImage = reducedMotion.matches && denaActive
-      ? `url("${new URL(dena.poster, window.location.href).href}")`
+    soundToggle.hidden = !seasonalActive;
+    worldFilm.style.backgroundImage = reducedMotion.matches && seasonalActive
+      ? `url("${new URL(media.poster, window.location.href).href}")`
       : '';
 
     if (mediaChanged) {
-      if (!denaActive) film.muted = true;
+      if (!seasonalActive) film.muted = true;
       source.setAttribute('src', media.src);
       if (media.poster) film.setAttribute('poster', media.poster);
       else film.removeAttribute('poster');
